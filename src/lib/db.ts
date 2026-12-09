@@ -1,11 +1,20 @@
-interface DbRecord { market_hash_name?: string; image?: string; image_akamaihd?: string; rarity?: number }
+import { ECON_IMAGES } from '@/lib/config'
+
+/** One item of econ.json: its name, rarity (1 Consumer … 7 Contraband) and icon (relative to ECON_IMAGES). */
+interface EconRecord { name?: string; rarity?: number; image?: string }
+
+/**
+ * The viewer's own item data (`extracted/viewer/econ.json`, built from the game by 3dviewer-tools/update3d.py): skins keyed
+ * `<defindex>/<paint index>` (0 = the bare weapon), stickers by sticker kit id, charms by keychain id, agents and pins by
+ * item definition index, patches by patch kit id.
+ */
 export interface DbData {
-  weapons?: Record<string, { paints?: Record<string, DbRecord> }>
-  stickers?: Record<string, DbRecord>
-  keychains?: Record<string, DbRecord>
-  agents?: Record<string, DbRecord>
-  pins?: Record<string, DbRecord>
-  patches?: Record<string, DbRecord>
+  skins?: Record<string, EconRecord>
+  stickers?: Record<string, EconRecord>
+  charms?: Record<string, EconRecord>
+  agents?: Record<string, EconRecord>
+  pins?: Record<string, EconRecord>
+  patches?: Record<string, EconRecord>
 }
 
 export interface DbEntry {
@@ -28,32 +37,28 @@ export interface Db extends DbLookups {
   error: string | null
 }
 
-const sized = (url: string | undefined) => (url && url.includes('/economy/image/') && !/\/\d+fx\d+f$/.test(url) ? `${url}/256fx192f` : url)
-
 const rarityOf = (value: number | undefined) => (typeof value === 'number' && value > 0 ? value : undefined)
 
 const NOTHING: DbEntry = Object.freeze({})
 
-/**
- * The lookups over db.json's data (all empty without it).
- * @param resize false: the images as the db has them (pins 404 with a size suffix)
- */
-function lookup(table: Record<string, DbRecord> | undefined, resize = true) {
+/** A lookup over one table of econ.json (empty without it). */
+function lookup(table: Record<string, EconRecord> | undefined) {
   return (key: number | string | undefined): DbEntry => {
     const record = key === undefined ? undefined : table?.[key]
     if (!record) return NOTHING
-    const image = record.image_akamaihd ?? (resize ? sized(record.image) : record.image)
-    return { image, rarity: rarityOf(record.rarity), name: record.market_hash_name }
+    return { image: record.image && ECON_IMAGES + record.image, rarity: rarityOf(record.rarity), name: record.name }
   }
 }
 
+/** The lookups over econ.json's data (all empty without it). */
 export function createDbLookups(data: DbData | null): DbLookups {
+  const skins = lookup(data?.skins)
   return {
-    skin: (defindex, paintIndex) => (defindex === undefined || paintIndex === undefined ? NOTHING : lookup(data?.weapons?.[defindex]?.paints)(paintIndex)),
+    skin: (defindex, paintIndex) => (defindex === undefined || paintIndex === undefined ? NOTHING : skins(`${defindex}/${paintIndex}`)),
     sticker: lookup(data?.stickers),
-    charm: lookup(data?.keychains),
+    charm: lookup(data?.charms),
     agent: lookup(data?.agents),
-    pin: lookup(data?.pins, false),
+    pin: lookup(data?.pins),
     patch: lookup(data?.patches),
   }
 }

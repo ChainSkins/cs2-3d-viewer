@@ -69,7 +69,7 @@ const GREY = '#71717a'
  * @param link the decoded link
  * @param catalog the catalog index (null while it loads: names fall back to ids)
  * @param attachments the sticker and charm index (likewise)
- * @param db market names and db (db.json)
+ * @param db names, rarities and icons (econ.json)
  * @param agents the agents index (likewise)
  */
 export function inspectPreview(link: InspectItem, catalog: CatalogIndex | null, attachments: AttachmentIndex | null, db: Db, agents: AgentIndex | null = null): InspectPreview {

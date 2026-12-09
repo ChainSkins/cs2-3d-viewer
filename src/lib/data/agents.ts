@@ -17,7 +17,7 @@ export interface AgentModel {
   drawCalls: Record<string, DrawCall[]>
 }
 
-/** An agent item (items_game customplayer_*): `index` is its item definition index (db.json's agents key). */
+/** An agent item (items_game customplayer_*): `index` is its item definition index (econ.json's agents key). */
 export interface AgentEntry { id: string; index: number; name: string; model: string; team: 'ct' | 't'; rarity: string | null }
 
 export interface AgentIndex {

@@ -1,4 +1,3 @@
-import { IMAGE_PROXY } from '@/lib/config'
 import qrcode from 'qrcode-generator'
 import type { ShareCard } from '@/lib/share-card'
 
@@ -72,16 +71,13 @@ function mix(a: string, b: string, t: number): string {
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('')
 }
 
-/** Steam's images, through the CORS proxy; ours (and data URLs) as they are. */
-const corsUrl = (src: string) => (/^https:\/\/[^/]*(steamstatic\.com|akamaihd\.net)\//.test(src) ? IMAGE_PROXY + encodeURIComponent(src) : src)
-
 /** Loads an image cross-origin, so the canvas stays exportable; one whose host doesn't allow it is left out. */
 const loadImage = (src: string) => new Promise<HTMLImageElement | null>((resolve) => {
   const img = new Image()
   img.crossOrigin = 'anonymous'
   img.onload = () => resolve(img)
   img.onerror = () => resolve(null)
-  img.src = corsUrl(src)
+  img.src = src
 })
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {

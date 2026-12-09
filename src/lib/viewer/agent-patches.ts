@@ -13,7 +13,7 @@ export interface PatchSlot {
   backing: number
 }
 
-/** A patch worn in a slot: the patch kit's id (db.json's patches key) and the item's scale for it (1.0 = as designed). */
+/** A patch worn in a slot: the patch kit's id (econ.json's patches key) and the item's scale for it (1.0 = as designed). */
 export interface AgentPatch {
   id: string
   scale: number

@@ -7,7 +7,7 @@ export interface PinModel {
   drawCalls: DrawCall[]
 }
 
-/** A collectible pin item: `index` is its item definition index (db.json's pins key). */
+/** A collectible pin item: `index` is its item definition index (econ.json's pins key). */
 export interface PinEntry { id: string; index: number; name: string; model: string; rarity: number | null }
 
 export interface PinIndex {

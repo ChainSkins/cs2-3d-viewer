@@ -3,7 +3,7 @@ const STORED_AT = 'x-stored-at'
 
 /**
  * Fetches JSON through the browser's Cache Storage, kept for `maxAgeMs`: a stored copy younger than that is used
- * without asking the network (db.json is several MB and served without cache). Where Cache Storage isn't available
+ * without asking the network (econ.json is ~1.5 MB). Where Cache Storage isn't available
  * (insecure origins, some private windows) it is a plain fetch; a failed refresh falls back to the stale copy.
  */
 export async function cachedJson<T>(url: string, maxAgeMs: number): Promise<T> {

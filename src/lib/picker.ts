@@ -35,10 +35,10 @@ export const CATEGORIES: PickerCategory[] = [
   { label: 'Zeus x27', types: ['Equipment'], icon: 'cube', image: 'weapon_31' },
   { label: 'Stickers', icon: 'sticker', image: 'sticker_crown_foil' },
   { label: 'Charms', icon: 'charm', image: 'collection_missing_link_charm_collection' },
-  { label: 'Patches', icon: 'patch', image: 'https://community.fastly.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXT4BhcJo8h5hhcX0nYS-WhztecQ1xgJgxovrakJx547PvNcC9W_5LnltbZlvKiZOnVkjoH65Ili-qTodSh3gDnqEVoNmqmIoKcJFNoZwvR5BHglpDx_aDO/256fx192f' },
-  { label: 'Pins', icon: 'pin', image: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXQ9Q1LO5kNoBhSQl-fROuh28rQR1R2KQFoprOrFA9vxP-GcjxH7YS1kdLSwa6na77Vk2oDsJEk2r6Vo97w3gXg-kQ_NmCmd9OSIBh-Pw8cFMO2NA' },
+  { label: 'Patches', icon: 'patch', image: 'patch' },
+  { label: 'Pins', icon: 'pin', image: 'pin' },
   { label: 'Pets', icon: 'pet', image: 'pet' },
-  { label: 'Agents', icon: 'agent', image: 'https://community.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXA6Q1NL4kmrAlOA0_FVPCi2t_fUkRxNztUoreaLQVp7OXJYzRD4si02tHSlKatNe-GxzoB68cgiezCrYnwjFbs-hE6amjwIYKSdlM2YV6E_1WggbC4kdowLd4/256fx192f' },
+  { label: 'Agents', icon: 'agent', image: 'agent' },
   { label: 'Others', types: ['C4'], icon: 'cube', image: 'weapon_49' },
 ]
 

@@ -40,9 +40,9 @@ export const TARGET_PARAMS: DocRow[] = [
   { name: 'sticker', description: 'A sticker on its own, by id.' },
   { name: 'charm', description: 'A charm on its own, by id.' },
   { name: 'character', description: 'An agent, by id (customplayer_…). An inspect link of an agent brings its patches.' },
-  { name: 'pin', description: 'A collectible pin on its own, by its item definition index (pin=6101 is the Dust II pin; the keys of db.json’s pins).' },
-  { name: 'patch', description: 'An agent patch on its own, on the game’s inspect card, by its patch kit id (patch=4553 is Welcome to the Clutch; the keys of db.json’s patches).' },
-  { name: 'pet', description: 'A pet on its own, by its pet definition number: 1 egg, 2 chick, 3 catalana, 4 silkie, 5 polish. Pets are not in db.json; the viewer lists their colours and animations.' },
+  { name: 'pin', description: 'A collectible pin on its own, by its item definition index (pin=6101 is the Dust II pin; the keys of econ.json’s pins).' },
+  { name: 'patch', description: 'An agent patch on its own, on the game’s inspect card, by its patch kit id (patch=4553 is Welcome to the Clutch; the keys of econ.json’s patches).' },
+  { name: 'pet', description: 'A pet on its own, by its pet definition number: 1 egg, 2 chick, 3 catalana, 4 silkie, 5 polish. The viewer lists their colours and animations.' },
 ]
 
 export const OPTION_PARAMS: DocRow[] = [

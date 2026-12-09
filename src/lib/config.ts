@@ -16,10 +16,12 @@ export const SEED_MAX = 1000
 export const DEFAULT_FLOAT = 0
 
 
-export const DB_URL = 'https://chainskins.net/db.json'
+/** The viewer's own item data (names, rarities, icons), built from the game by 3dviewer-tools/update3d.py. */
+export const ECON_URL = `${ASSET_BASE}extracted/viewer/econ.json`
 
 
-export const IMAGE_PROXY = 'https://services.chainskins.net/image?url='
+/** Where econ.json's `image` paths live. */
+export const ECON_IMAGES = `${ASSET_BASE}extracted/viewer/econ/`
 
 
 export const WEB_ORIGIN: string = (() => {
