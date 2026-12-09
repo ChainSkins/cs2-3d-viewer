@@ -32,6 +32,8 @@ export interface EmbedOptions {
   /** A sticker shown on its own: on its inspect card. */
   sticker_card?: boolean
   charm_pattern?: number
+  /** The StatTrak module's kill count on a gun or knife (true: 0; false / null: none). */
+  stattrak?: number | boolean | null
   loadout_weapon?: string
   loadout_weapon_float?: number
   loadout_weapon_seed?: number

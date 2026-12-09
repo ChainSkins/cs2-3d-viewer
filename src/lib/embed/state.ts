@@ -27,6 +27,7 @@ export function buildEmbedState({ item, shareUrl, state, lighting, viewmodel, vi
     sticker_wear: state.stickerWear,
     sticker_card: state.stickerCard,
     charm_pattern: state.charm.seed,
+    stattrak: state.statTrak,
     loadout_weapon: state.loadout.weapon ?? '',
     loadout_weapon_float: state.loadout.weaponFloat ?? undefined,
     loadout_weapon_seed: state.loadout.weaponSeed,

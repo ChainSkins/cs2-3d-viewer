@@ -52,6 +52,7 @@ export function useInspectLink(catalog: CatalogIndex | null, attachments: Attach
     params.set('float', resolved.float.toFixed(4))
     params.set('seed', String(Math.max(1, Math.min(1000, Math.round(resolved.seed) || 1))))
     if (resolved.stickers.length) params.set('st', stickersToParam(resolved.stickers))
+    if (resolved.statTrak !== null) params.set('stk', String(resolved.statTrak))
     const { id, seed, offset, position, sticker } = resolved.charm
     if (id) {
       params.set('charm', id)

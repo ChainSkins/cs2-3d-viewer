@@ -44,6 +44,7 @@ export function parseEmbedParams(params: URLSearchParams): EmbedParams {
       sticker_wear: num(params.get('sticker_wear')),
       sticker_card: flag(params, 'sticker_card'),
       charm_pattern: num(params.get('charm_pattern')),
+      stattrak: params.get('stattrak') === 'none' ? null : num(params.get('stattrak')),
       loadout_weapon: params.get('loadout_weapon') ?? undefined,
       loadout_weapon_float: num(params.get('loadout_weapon_float')),
       loadout_weapon_seed: num(params.get('loadout_weapon_seed')),

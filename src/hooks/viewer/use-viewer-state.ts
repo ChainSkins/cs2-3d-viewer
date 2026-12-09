@@ -4,7 +4,7 @@ import { useLoadout } from '@/hooks/viewer/use-loadout'
 import { SEED_MAX } from '@/lib/config'
 import { agentPatchesFromParam, agentPatchesToParam, numberParam, stickersFromParam, stickersToParam } from '@/lib/url-state'
 import type { CharmOptions } from '@/lib/viewer/skin-viewer'
-import type { CharmState, Patch, ViewerState, ViewerStateApi } from '@/lib/viewer-state'
+import { clampKills, type CharmState, type Patch, type ViewerState, type ViewerStateApi } from '@/lib/viewer-state'
 
 /**
  * The viewer's state as search params, so every view is a shareable link (and the shared loadout, in storage).
@@ -29,6 +29,7 @@ export function useViewerState(persistLoadout = true): ViewerStateApi {
       position: params.has('cpx') ? [numberParam(params, 'cpx', 0), numberParam(params, 'cpy', 0), numberParam(params, 'cpz', 0)] : null,
       sticker: params.get('cst'),
     },
+    statTrak: params.has('stk') ? clampKills(numberParam(params, 'stk', 0)) : null,
     stickerWear: numberParam(params, 'swear', 0),
     stickerCard: params.get('card') === '1',
     agentPatches: agentPatchesFromParam(params.get('ap')),
@@ -76,6 +77,7 @@ export function useViewerState(persistLoadout = true): ViewerStateApi {
     updateLoadout,
     setStickers: (list) => patch({ st: list.length ? stickersToParam(list) : null }),
     setCharm,
+    setStatTrak: (value) => patch({ stk: value === null ? null : clampKills(value) }),
     setStickerWear: (value) => patch({ swear: value || null }),
     setStickerCard: (on) => patch({ card: on ? 1 : null }),
     setAgentPatch: (slot, worn) => {

@@ -291,14 +291,18 @@ export class SkinnedGeometry {
     const posed = this.geometry.getAttribute('position')
     const raw = (i: number, v: THREE.Vector3) => { v.fromArray(this.pos, i * 3) }
     /** The vertices near the point are the same in every pose: picked once. */
-    if (!this.fitPicks || !this.fitPicks.near.equals(near)) {
-      const picks: number[] = []
-      fitAffine(this.pos.length / 3, near, raw, (i) => { picks.push(i) })
-      this.fitPicks = { near: near.clone(), picks }
+    const key = near.toArray().join()
+    let picks = this.fitPicks.get(key)
+    if (!picks) {
+      const found: number[] = []
+      fitAffine(this.pos.length / 3, near, raw, (i) => { found.push(i) })
+      picks = found
+      this.fitPicks.set(key, picks)
     }
-    return fitAffine(this.pos.length / 3, near, raw, (i, v) => { v.fromBufferAttribute(posed, i) }, this.fitPicks.picks)
+    return fitAffine(this.pos.length / 3, near, raw, (i, v) => { v.fromBufferAttribute(posed, i) }, picks)
   }
-  private fitPicks?: { near: THREE.Vector3; picks: number[] }
+  /** Per point (the charm's, the StatTrak module's…): the vertices near it. */
+  private fitPicks = new Map<string, number[]>()
 
   /** Blends the vertices into the pose given by `skin` (one matrix per joint, glTF space). */
   pose(skin: THREE.Matrix4[]): void {
@@ -471,8 +475,8 @@ export function poseRig(parts: RigPart[], pose: ViewmodelPose, weapon?: THREE.Ob
     const skin = skinMatrices(rig.skeleton, { clip: pose.clip, viewmodel: held })
     for (const g of rig.geometries) g.pose(skin)
     weapon.matrix.identity()
-    /** What hangs on the posed mesh (the charm) follows the part of it it hangs from. */
-    ;(weapon.userData.onPosed as (() => void) | undefined)?.()
+    /** What sits on the posed mesh (the charm, the StatTrak module) follows the part of it it is fixed to. */
+    for (const settle of (weapon.userData.posedHooks as Map<string, () => void> | undefined)?.values() ?? []) settle()
     return
   }
   weapon.matrix.copy(weaponMatrix(pose, bind))

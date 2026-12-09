@@ -4,6 +4,12 @@ import type { CharmOptions, KnifePose, StickerOptions } from '@/lib/viewer/skin-
 /** Search-param changes: a value of null removes the param. */
 export type Patch = Record<string, string | number | null>
 
+/** The kill counts a StatTrak display can show (six digits). */
+export const STATTRAK_MAX = 999999
+
+/** A kill count as the display shows it: a whole number in 0 … 999999. */
+export const clampKills = (value: number): number => Math.max(0, Math.min(STATTRAK_MAX, Math.round(value) || 0))
+
 export type LoadStatus = 'loading' | 'ready' | 'error'
 
 /**
@@ -36,6 +42,8 @@ export interface ViewerState {
   agent: string | null
   stickers: StickerOptions[]
   charm: CharmState
+  /** The StatTrak module's kill count (0 … 999999), or null: not a StatTrak weapon. */
+  statTrak: number | null
   stickerWear: number
   /** A sticker shown on its own: on the game's inspect card (the grey backing it sits on). */
   stickerCard: boolean
@@ -61,6 +69,8 @@ export interface ViewerStateApi extends ViewerState {
   setAgent: (id: string | null) => void
   setStickers: (list: StickerOptions[]) => void
   setCharm: (changes: Partial<CharmState>) => void
+  /** The kill count on the StatTrak module (null: none). */
+  setStatTrak: (value: number | null) => void
   setStickerWear: (value: number) => void
   setStickerCard: (on: boolean) => void
   /** Wears `patch` in `slot` (null: takes it off). */

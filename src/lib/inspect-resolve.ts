@@ -1,3 +1,4 @@
+import { clampKills } from '@/lib/viewer-state'
 import { STICKER_MAX } from '@/lib/config'
 import type { AttachmentIndex } from '@/lib/data/attachments'
 import { CHARM_PATTERN_MAX } from '@/lib/data/attachments'
@@ -38,6 +39,8 @@ export interface ResolvedSkin {
   seed: number
   stickers: StickerOptions[]
   charm: Partial<CharmState>
+  /** The StatTrak module's kill count, or null: not StatTrak. */
+  statTrak: number | null
   unknownStickers: number[]
 }
 
@@ -113,5 +116,7 @@ function resolveSkin(link: InspectItem, catalog: CatalogIndex, attachments: Atta
     charm.sticker = keychain.wrappedSticker ? attachments.stickerByIndex.get(keychain.wrappedSticker)?.id ?? null : null
   }
 
-  return { kind: 'skin', item: skin.item, kit: skin.kit, float: link.paintwear, seed: link.paintseed, stickers, charm, unknownStickers }
+  /** StatTrak: quality 9 (★ StatTrak knives keep quality 3 but carry the kill counter). */
+  const statTrak = link.quality === 9 || link.killeatervalue !== undefined ? clampKills(link.killeatervalue ?? 0) : null
+  return { kind: 'skin', item: skin.item, kit: skin.kit, float: link.paintwear, seed: link.paintseed, stickers, charm, statTrak, unknownStickers }
 }

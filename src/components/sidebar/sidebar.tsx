@@ -13,6 +13,7 @@ import { FloatSection } from '@/components/sidebar/float-section'
 import { SidebarSkeleton } from '@/components/sidebar/sidebar-skeleton'
 import { PetSection } from '@/components/sidebar/pet-section'
 import { PatternSection } from '@/components/sidebar/pattern-section'
+import { StatTrakSection } from '@/components/sidebar/stattrak-section'
 import { StickerCardSection, StickerWearSection } from '@/components/sidebar/sticker-wear-section'
 import { FirstPersonSection } from '@/components/sidebar/first-person-section'
 import { LoadoutSection } from '@/components/sidebar/loadout-section'
@@ -126,6 +127,11 @@ export function Sidebar({ viewmodel, onViewmodel, collapsed, onToggleCollapsed, 
               <div className={cn(only('finish'), tab === 'finish' && 'max-lg:flex max-lg:flex-col')}>
                 <FloatSection item={item} float={clampFloat(item, state.float ?? DEFAULT_FLOAT)} onChange={state.setFloat} />
                 <PatternSection seed={state.seed} onChange={state.setSeed} fade={fadeForItem(item, state.seed)} />
+              </div>
+            )}
+            {item.style !== 'glove' && (
+              <div className={only('finish')}>
+                <StatTrakSection value={state.statTrak} onChange={state.setStatTrak} />
               </div>
             )}
             <div className={only('stickers')}>

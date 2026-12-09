@@ -49,6 +49,7 @@ export function resolveTarget(target: EmbedTarget, catalog: CatalogIndex, attach
     seed: fromLink ? Math.max(1, Math.round(r.seed) || 1) : undefined,
     params: {
       st: r.stickers.length ? stickersToParam(r.stickers) : null,
+      stk: r.statTrak === null ? null : String(r.statTrak),
       charm: id ?? null,
       cseed: id && seed ? String(seed) : null,
       cx: id && offset?.[0] ? String(offset[0]) : null,

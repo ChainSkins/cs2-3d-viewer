@@ -75,7 +75,7 @@ export async function loadFirstPerson(v: SkinViewer, item: Item, glove: GloveIte
   v.fpGlove = glove
   v.patchLayers = patchLayers
   v.enterFirstPerson(armsRoot, weapon)
-  await v.attachments.apply()
+  await Promise.all([v.attachments.apply(), v.statTrak.apply()])
   await v.setAgentPatches(v.agentPatches)
   v.setSeed(item.seed)
 }

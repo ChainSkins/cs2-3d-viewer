@@ -48,6 +48,10 @@ export function useViewerSync(viewer: SkinViewer | null, selection: Selection, i
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewer, stickersKey])
 
+  useEffect(() => {
+    if (viewer) void viewer.setStatTrak(state.statTrak)
+  }, [viewer, state.statTrak])
+
   const charm = state.charmOptions
   useEffect(() => {
     if (viewer) void viewer.setCharm(charm)

@@ -7,7 +7,7 @@ import type { Item } from '@/lib/data/items'
 import { asCommand, buildEmbedState, emit, EMBED_VERSION, replier, resolveTarget, type EmbedItemInfo, type EmbedOptions, type EmbedTarget } from '@/lib/embed'
 import type { Selection } from '@/lib/selection'
 import { agentPatchesFromParam, agentPatchesToParam } from '@/lib/url-state'
-import type { ViewerStateApi, ViewOptions } from '@/lib/viewer-state'
+import { clampKills, type ViewerStateApi, type ViewOptions } from '@/lib/viewer-state'
 import type { SkinViewer } from '@/lib/viewer/skin-viewer'
 import type { Lighting, Viewmodel } from '@/lib/viewer/viewer-options'
 import { watermarkScreenshot } from '@/lib/watermark'
@@ -30,6 +30,7 @@ export function useEmbedOptions(state: ViewerStateApi, { setLighting, setViewmod
     if (o.loadout_agent !== undefined) patch.fpa = o.loadout_agent || null
     if (o.agent_patches !== undefined) patch.ap = agentPatchesToParam(agentPatchesFromParam(o.agent_patches)) || null
     if (o.sticker_card !== undefined) patch.card = o.sticker_card ? 1 : null
+    if (o.stattrak !== undefined) patch.stk = o.stattrak === null || o.stattrak === false ? null : clampKills(o.stattrak === true ? 0 : o.stattrak)
     if (o.pet_color !== undefined) patch.pv = Math.max(0, Math.round(o.pet_color)) || null
     if (o.pet_animation !== undefined) patch.pc = o.pet_animation || null
     if (Object.keys(patch).length) state.patch(patch)
@@ -87,7 +88,7 @@ export function useEmbedTarget({ initialTarget, initialStickers, pendingOptions,
     const o = pendingOptions.current
     pendingOptions.current = {}
     state.patch({
-      st: firstStickers.current, charm: null, cseed: null, cx: null, cz: null, cpx: null, cpy: null, cpz: null, cst: null, swear: null, ap: null,
+      st: firstStickers.current, stk: null, charm: null, cseed: null, cx: null, cz: null, cpx: null, cpy: null, cpz: null, cst: null, swear: null, ap: null,
       ...resolved.params,
       float: (o.float ?? resolved.float)?.toFixed(4) ?? null,
       seed: o.seed ?? resolved.seed ?? null,

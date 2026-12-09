@@ -30,13 +30,13 @@ export interface ShareLink {
 }
 
 /** What a share link holds: the selection and the view's state. */
-export type ShareState = Pick<ViewerState, 'float' | 'seed' | 'firstPerson' | 'gloves' | 'agent' | 'stickers' | 'charm' | 'stickerWear' | 'agentPatches' | 'petVariant' | 'stickerCard'>
+export type ShareState = Pick<ViewerState, 'float' | 'seed' | 'firstPerson' | 'gloves' | 'agent' | 'stickers' | 'charm' | 'stickerWear' | 'agentPatches' | 'petVariant' | 'stickerCard' | 'statTrak'>
 
 const VERSION = 1
 const KINDS = ['skin', 'sticker', 'charm', 'agent', 'pin', 'patch', 'pet'] as const
 
 // Skin flags: which optional parts follow.
-const F_FLOAT = 1, F_SEED = 2, F_FIRST_PERSON = 4, F_GLOVES = 8, F_AGENT = 16, F_STICKERS = 32, F_CHARM = 64
+const F_FLOAT = 1, F_SEED = 2, F_FIRST_PERSON = 4, F_GLOVES = 8, F_AGENT = 16, F_STICKERS = 32, F_CHARM = 64, F_STATTRAK = 128
 // Sticker extras (with its slot in the low 3 bits).
 const S_WEAR = 8, S_OFFSET = 16, S_ROTATION = 32, S_SCALE = 64
 // Charm extras.
@@ -161,7 +161,7 @@ export function encodeShare(selection: Selection, state: ShareState, idx: ShareI
     const first = state.firstPerson
     const flags = (state.float !== null ? F_FLOAT : 0) | (state.seed !== 1 ? F_SEED : 0) | (first ? F_FIRST_PERSON : 0)
       | (first && glovesNumbers ? F_GLOVES : 0) | (first && agent !== undefined ? F_AGENT : 0)
-      | (stickers.length ? F_STICKERS : 0) | (charm !== undefined ? F_CHARM : 0)
+      | (stickers.length ? F_STICKERS : 0) | (charm !== undefined ? F_CHARM : 0) | (state.statTrak !== null ? F_STATTRAK : 0)
     w.uint(skin[0]).uint(skin[1]).uint(flags)
     if (flags & F_FLOAT) w.uint(state.float! * 1e6)
     if (flags & F_SEED) w.uint(state.seed)
@@ -187,6 +187,7 @@ export function encodeShare(selection: Selection, state: ShareState, idx: ShareI
       if (extras & C_POSITION) c.position!.forEach((v) => w.int(v * 1e4))
       if (extras & C_STICKER) w.uint(charmSticker!)
     }
+    if (flags & F_STATTRAK) w.uint(state.statTrak!)
   }
   return toBase64Url(w.bytes)
 }
@@ -274,5 +275,6 @@ export function decodeShare(code: string, idx: ShareIndexes): string {
     if (extras & C_POSITION) for (const key of ['cpx', 'cpy', 'cpz']) params.set(key, String(r.int() / 1e4))
     if (extras & C_STICKER) params.set('cst', sticker(r.uint()))
   }
+  if (flags & F_STATTRAK) params.set('stk', String(r.uint()))
   return link({ kind: 'skin', ...skin })
 }

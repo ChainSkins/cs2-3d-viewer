@@ -20,6 +20,7 @@ import { FixedInspect } from '@/lib/viewer/fixed-inspect'
 import { MapStage } from '@/lib/viewer/map-stage'
 import { poseAgent, setAgentGloves, setAgentWeapon, type AgentRig } from '@/lib/viewer/agent-view'
 import { isGlove, ModelLoader, setGloveSeed, setWeaponSeed, type LoadSink } from '@/lib/viewer/model-loader'
+import { StatTrakModuleView } from '@/lib/viewer/stattrak-module'
 import { WeaponAttachments } from '@/lib/viewer/weapon-attachments'
 import { DEFAULT_LIGHTING, DEFAULT_MAP_LIGHTING, DEFAULT_RENDER_QUALITY, DEFAULT_VIEWMODEL, type CharmOptions, type LightSource, type Lighting, type MapLighting, type RenderQuality, type SkinViewerOptions, type StickerOptions, type Viewmodel } from '@/lib/viewer/viewer-options'
 
@@ -116,6 +117,8 @@ export class SkinViewer {
   readonly loaded: LoadSink = { finishes: [], disposables: [], hands: [] }
   readonly loader: ModelLoader
   readonly attachments: WeaponAttachments
+  /** The StatTrak module and its kill count. */
+  readonly statTrak: StatTrakModuleView
   /** Edit mode: dragging the stickers and the charm. */
   private readonly editor: AttachmentEditor
   item: Item | null = null
@@ -187,6 +190,7 @@ export class SkinViewer {
     this.scene.add(this.keyLight, this.rimLight, this.keyLight.target, this.rimLight.target, this.holder, this.fixed.probe)
     this.loader = new ModelLoader(this.renderer, new TextureSource(opts.assetBase, this.renderer), this.gltf, opts, this.loaded)
     this.attachments = new WeaponAttachments(this.renderer, this.loader, opts.assetBase, this.loaded, () => ({ item: this.item, weaponRoot: this.weaponRoot }))
+    this.statTrak = new StatTrakModuleView(this.loader, opts.assetBase, () => ({ item: this.item, weaponRoot: this.weaponRoot }))
     this.editor = new AttachmentEditor({
       container, canvas: this.renderer.domElement, camera: this.camera, controls: this.controls, attachments: this.attachments,
       weaponRoot: () => (this.item && this.item.style !== 'glove' ? this.weaponRoot : null),
@@ -263,7 +267,7 @@ export class SkinViewer {
     if (item.style === 'glove') this.placeHands()
     this.weaponRoot = item.style === 'glove' ? null : root
     this.frame(root, item.style !== 'glove')
-    await this.attachments.apply()
+    await Promise.all([this.attachments.apply(), this.statTrak.apply()])
     this.fixed.patchAdded()
     this.setSeed(item.seed)
   }
@@ -596,12 +600,18 @@ export class SkinViewer {
     this.weaponRoot = null
     this.standalone = null
     this.attachments.reset()
+    this.statTrak.reset()
     this.loadToken++
   }
 
   /** The stickers the weapon wears (up to five, later ones on top); kept across loads. */
   setStickers(list: StickerOptions[]): Promise<void> {
     return this.attachments.setStickers(list).then(() => this.fixed.patchAdded())
+  }
+
+  /** The StatTrak module with this kill count on the weapon (guns and knives); null = none. Kept across loads. */
+  setStatTrak(value: number | null): Promise<void> {
+    return this.statTrak.set(value).then(() => this.fixed.patchAdded())
   }
 
   /** The charm on the weapon's keychain point (pattern, custom offset); null = none. Kept across loads. */

@@ -367,7 +367,7 @@ export class WeaponAttachments {
     }
     const placeAgain: typeof place = (offset, position) => { place(offset, position); swing?.reset() }
     place(opts.offset, opts.position)
-    if (skinned) root.userData.onPosed = settle
+    if (skinned) ((root.userData.posedHooks ??= new Map()) as Map<string, () => void>).set('charm', settle)
     mesh.add(holder)
     this.charm = { id: opts.id, holder, parts, place: placeAgain, body: mesh, modelToMesh, home, swing }
   }
