@@ -9,7 +9,7 @@ import { CodeBlock } from '@/components/api/code-block'
 import { DocTable } from '@/components/api/doc-table'
 import { EmbedPlayground } from '@/components/api/embed-playground'
 import { COMMANDS, EVENTS, LISTEN_SAMPLE, OPTION_PARAMS, TARGET_PARAMS } from '@/lib/api-docs'
-import { DEFAULT_SKIN, WEB_ORIGIN } from '@/lib/config'
+import { DEFAULT_SKIN, DEVELOPERS_URL, WEB_ORIGIN } from '@/lib/config'
 import { selectionPath } from '@/lib/selection'
 import { cn } from '@/lib/utils'
 
@@ -76,6 +76,8 @@ export function ApiPage() {
           <BrandMark className="mr-3" />
           <Link to="/" className="docs-toplink hidden sm:inline-flex">Home</Link>
           <Link to={viewer} className="docs-toplink hidden sm:inline-flex">Viewer</Link>
+          <Link to="/pricing" className="docs-toplink hidden sm:inline-flex">Pricing</Link>
+          <a href={DEVELOPERS_URL} className="docs-toplink hidden sm:inline-flex">Developers</a>
           <a href="https://chainskins.net" className="docs-toplink hidden sm:inline-flex">Marketplace</a>
           <RepoLink className="ml-auto" />
           <ThemeToggle />

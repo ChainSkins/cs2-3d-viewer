@@ -51,6 +51,7 @@ const routes: RouteObject[] = [
       { path: '/inspect/*', lazy: async () => ({ Component: (await import('@/pages/inspect-page')).InspectPage }) },
       { path: '/share/:code', lazy: async () => ({ Component: (await import('@/pages/share-page')).SharePage }) },
       { path: '/embed', lazy: async () => ({ Component: (await import('@/pages/embed-page')).EmbedPage }) },
+      { path: '/pricing', lazy: async () => ({ Component: (await import('@/pages/pricing-page')).PricingPage }) },
       { path: '/api', lazy: async () => ({ Component: (await import('@/pages/api-page')).ApiPage }) },
       { path: '*', loader: () => redirect('/') },
     ],

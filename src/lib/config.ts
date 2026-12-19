@@ -24,6 +24,8 @@ export const ECON_URL = `${ASSET_BASE}extracted/viewer/econ.json`
 export const ECON_IMAGES = `${ASSET_BASE}extracted/viewer/econ/`
 
 
+export const DEVELOPERS_URL = 'https://developers.chainskins.net'
+
 export const WEB_ORIGIN: string = (() => {
   const domain = (import.meta.env.VITE_WEB_DOMAIN as string | undefined)?.trim().replace(/\/+$/, '')
   if (!domain) return window.location.origin

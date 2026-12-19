@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { DEVELOPERS_URL } from '@/lib/config'
 
 const LINK = 'transition-colors hover:text-foreground'
 
@@ -17,6 +18,8 @@ export function HomeFooter() {
           <Link to="/" className={LINK}>Home</Link>
           <Link to="/api" className={LINK}>Embed API</Link>
           <Link to="/api#playground" className={LINK}>Playground</Link>
+          <Link to="/pricing" className={LINK}>Pricing</Link>
+          <a href={DEVELOPERS_URL} className={LINK}>Developers</a>
         </nav>
         <nav aria-label="chainskins" className="flex flex-col gap-2">
           <span className="text-[13px] font-medium text-foreground">chainskins</span>
