@@ -14,7 +14,7 @@ import { selectionPath } from '@/lib/selection'
 import { cn } from '@/lib/utils'
 
 const QUICK_START = `<iframe
-  src="${WEB_ORIGIN}/embed?def=7&paint=180&float=0.05&seed=1&map=de_mirage"
+  src="${WEB_ORIGIN}/embed?key=YOUR_KEY&def=7&paint=180&float=0.05&seed=1&map=de_mirage"
   width="960" height="540" style="border:0" allow="fullscreen"></iframe>`
 
 const HIGHLIGHTS = [
@@ -33,9 +33,9 @@ const SECTION_IDS = NAV.flatMap((g) => g.items.map((i) => i.id))
 
 const NOTES: [string, React.ReactNode][] = [
   ['Watermark', <>The embed carries a small chainskins.net watermark in its corner, linking to the full viewer and burnt into its screenshots. It is always there: <code>ui=0</code> doesn’t hide it.</>],
-  ['Framing', <>Only <code>/embed</code> may be framed (it sends <code>frame-ancestors *</code>); the rest of the site can’t be put in an iframe.</>],
+  ['Embed key', <>Every embed needs <code>key=</code>: get a free one at <a href="https://developers.chainskins.net">developers.chainskins.net</a> and add the sites that embed it. The iframe only loads on those sites (and <code>localhost</code>); don’t set <code>referrerpolicy="no-referrer"</code> on it.</>],
+  ['Framing', <>Only <code>/embed</code> may be framed, and only by your authorized sites; the rest of the site can’t be put in an iframe.</>],
   ['Transparent', <><code>bg=transparent</code> drops the studio backdrop: your page shows through behind the item.</>],
-  ['Example page', <>A plain HTML page driving an embed: <a href="/embed-example.html">/embed-example.html</a>.</>],
 ]
 
 
@@ -84,7 +84,6 @@ export function ApiPage() {
         <div className="flex h-10.5 items-center gap-1 overflow-x-auto px-5">
           <a href="#overview" className="docs-tab docs-tab-active"><BookOpen className="size-3.5" /> Embed API</a>
           <a href="#playground" className="docs-tab"><FlaskConical className="size-3.5" /> Playground</a>
-          <a href="/embed-example.html" className="docs-tab">Example page</a>
           <span className="ml-auto shrink-0 rounded-md px-2 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_0_0_1px_var(--border)]">v1</span>
         </div>
         <nav aria-label="Sections" className="flex h-10 items-center gap-1 overflow-x-auto border-t border-border px-4 lg:hidden">
@@ -106,7 +105,6 @@ export function ApiPage() {
           ))}
           <div className="mb-6">
             <h2 className="my-2 pl-2.5 text-[11px] font-[650] uppercase leading-3.75 tracking-[0.5px] text-muted-foreground">Resources</h2>
-            <a href="/embed-example.html" className="docs-sidelink">Example page <ArrowUpRight className="ml-auto size-3.5 opacity-70" /></a>
             <Link to={viewer} className="docs-sidelink">The full viewer <ArrowUpRight className="ml-auto size-3.5 opacity-70" /></Link>
           </div>
         </nav>
@@ -176,7 +174,6 @@ export function ApiPage() {
             <div className="py-5">
               <h3 className="text-[15px] font-bold tracking-normal">What’s next</h3>
               <ul className="mt-1 flex flex-col gap-1">
-                <li><a href="/embed-example.html" className="inline-flex items-center gap-1.5">A plain HTML page driving an embed <ArrowRight className="size-3.5" /></a></li>
                 <li><Link to={viewer} className="inline-flex items-center gap-1.5">Open the full viewer <ArrowRight className="size-3.5" /></Link></li>
               </ul>
             </div>

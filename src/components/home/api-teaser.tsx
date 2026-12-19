@@ -4,7 +4,7 @@ import { CodeBlock } from '@/components/api/code-block'
 import { Button } from '@/components/ui/button'
 import { WEB_ORIGIN } from '@/lib/config'
 
-const SNIPPET = `<iframe src="${WEB_ORIGIN}/embed?def=7&paint=180&map=de_mirage"
+const SNIPPET = `<iframe src="${WEB_ORIGIN}/embed?key=YOUR_KEY&def=7&paint=180&map=de_mirage"
   width="960" height="540" style="border:0" allow="fullscreen"></iframe>`
   
 export function ApiTeaser() {

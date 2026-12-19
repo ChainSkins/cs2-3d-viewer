@@ -10,7 +10,7 @@ import { SegmentedControl } from '@/components/common/segmented-control'
 import { SwitchField } from '@/components/common/switch-field'
 import { Button } from '@/components/ui/button'
 import { EMBED_MAPS } from '@/lib/api-docs'
-import { WEB_ORIGIN } from '@/lib/config'
+import { EMBED_KEY, WEB_ORIGIN } from '@/lib/config'
 
 type Source = 'defpaint' | 'inspect' | 'skin'
 
@@ -68,10 +68,12 @@ function embedQuery(s: Settings): string {
   return q.toString().replace(/%7C/g, '|')
 }
 
+const withKey = (query: string) => (EMBED_KEY ? `key=${EMBED_KEY}&${query}` : query)
+
 export function EmbedPlayground() {
   const frame = useRef<HTMLIFrameElement>(null)
   const [s, setS] = useState<Settings>(DEFAULTS)
-  const [src, setSrc] = useState(() => 'https://3d.chainskins.net/embed?' + embedQuery(DEFAULTS))
+  const [src, setSrc] = useState(() => `${WEB_ORIGIN}/embed?${withKey(embedQuery(DEFAULTS))}`)
   const [log, setLog] = useState<LogEntry[]>([])
   const [shot, setShot] = useState<string | null>(null)
   const nextId = useRef(0)
@@ -118,7 +120,7 @@ export function EmbedPlayground() {
   const query = useMemo(() => embedQuery(s), [s])
 
   const iframeCode = `<iframe
-  src="${WEB_ORIGIN}/embed?${query}"
+  src="${WEB_ORIGIN}/embed?key=YOUR_KEY&${query}"
   width="960" height="540" style="border:0;border-radius:16px"
   allow="fullscreen"></iframe>`
 
@@ -167,7 +169,7 @@ export function EmbedPlayground() {
 
               <div className="mt-2 flex gap-2">
                 <Button size="sm" onClick={load}><Play /> cs3d:load</Button>
-                <Button size="sm" variant="outline" onClick={() => { setLog([]); setSrc('/embed?' + query) }} title="Reload the iframe with this URL">Reload URL</Button>
+                <Button size="sm" variant="outline" onClick={() => { setLog([]); setSrc(`/embed?${withKey(query)}`) }} title="Reload the iframe with this URL">Reload URL</Button>
               </div>
             </FieldGroup>
           </div>

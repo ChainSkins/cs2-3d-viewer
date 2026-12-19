@@ -200,7 +200,7 @@ The game assets (~33,000 files) **are not in git**. They live in `public/assets/
 
 **Docs and a live playground: [https://3d.chainskins.net/api](https://3d.chainskins.net/api).**
 
-`/embed` is the viewer alone: just the 3D view, no panels. Put it in an iframe. The URL picks what it shows and how; `postMessage` drives it afterwards. A working example lives in [`public/embed-example.html`](public/embed-example.html) (`https://3d.chainskins.net/embed-example.html`).
+`/embed` is the viewer alone: just the 3D view, no panels. Put it in an iframe. The URL picks what it shows and how; `postMessage` drives it afterwards. The playground at [`/api`](https://3d.chainskins.net/api) drives one live. Every embed needs a `key` from [developers.chainskins.net](https://developers.chainskins.net).
 
 ```html
 <iframe src="https://3d.chainskins.net/embed?def=7&paint=180&float=0.05&seed=1&map=de_mirage" allow="fullscreen"></iframe>

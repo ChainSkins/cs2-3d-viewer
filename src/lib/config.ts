@@ -31,6 +31,10 @@ export const WEB_ORIGIN: string = (() => {
 })()
 
 
+/** This site's own embed key (developers.chainskins.net), for the playground's live iframe. Public, like every embed key. */
+export const EMBED_KEY: string = (import.meta.env.VITE_3D_API_KEY as string | undefined)?.trim() ?? ''
+
+
 export const STICKER_MOVE_RANGE: [number, number] = [0.3, 0.15]
 
 
