@@ -10,6 +10,7 @@ import { agentPatchesFromParam, agentPatchesToParam } from '@/lib/url-state'
 import { clampKills, type ViewerStateApi, type ViewOptions } from '@/lib/viewer-state'
 import type { SkinViewer } from '@/lib/viewer/skin-viewer'
 import type { Lighting, Viewmodel } from '@/lib/viewer/viewer-options'
+import { embedWatermark } from '@/lib/embed/server-config'
 import { watermarkScreenshot } from '@/lib/watermark'
 
 // The embed's side of the postMessage protocol (lib/embed): options applied, the target resolved, events sent, commands heard.
@@ -193,7 +194,9 @@ export function useEmbedCommands(context: CommandContext): void {
           break
         case 'cs3d:screenshot': {
           const dataUrl = viewer?.screenshot()
-          if (dataUrl) void watermarkScreenshot(dataUrl).then((marked) => reply({ type: 'cs3d:screenshot', id: command.id, dataUrl: marked }))
+          if (!dataUrl) break
+          if (embedWatermark()) void watermarkScreenshot(dataUrl).then((marked) => reply({ type: 'cs3d:screenshot', id: command.id, dataUrl: marked }))
+          else reply({ type: 'cs3d:screenshot', id: command.id, dataUrl })
           break
         }
         case 'cs3d:screenshots': {

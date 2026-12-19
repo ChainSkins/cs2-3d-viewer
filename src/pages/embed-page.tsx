@@ -22,6 +22,7 @@ import { useViewerSync } from '@/hooks/viewer/use-viewer-sync'
 import type { ViewOptions } from '@/lib/viewer-state'
 import { DEFAULT_FLOAT } from '@/lib/config'
 import { parseEmbedParams, type EmbedOptions } from '@/lib/embed'
+import { embedWatermark } from '@/lib/embed/server-config'
 import { headingFor } from '@/lib/heading'
 import type { ShareSource } from '@/lib/share-card'
 import { DEFAULT_LIGHTING, DEFAULT_VIEWMODEL, type Lighting, type Viewmodel } from '@/lib/viewer/viewer-options'
@@ -82,7 +83,7 @@ export function EmbedPage() {
       {!initial.transparent && !lighting.map && <StudioBackdrop />}
       <div ref={viewportRef} className="absolute inset-0" />
       {frozen && <FrozenFrame canvas={frozen} thawing={thawing} />}
-      <EmbedBadge href={(selection && shareUrl()) || HOME} />
+      {embedWatermark() && <EmbedBadge href={(selection && shareUrl()) || HOME} />}
       {initial.ui && <EmbedStatus loading={loading && !!target} error={error} />}
       <ShareDialog share={shareOpen} onClose={() => setShareOpen(null)} />
     </main>
