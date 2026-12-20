@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js'
+import { fitToCap } from './texture-budget'
 
 /** The textures are served as WebP (steam-tools/cs2-3d-pipeline/build_webp.mjs converts them): the data's .png paths load as .webp. */
 export const imagePath = (path: string): string => path.replace(/\.png$/i, '.webp')
@@ -28,6 +29,7 @@ export class TextureSource {
     const t = await this.loader.loadAsync(this.url(imagePath(path)))
       .catch(() => this.loader.loadAsync(url))
       .catch(() => { throw new Error('Missing ' + url) })
+    t.image = await fitToCap(t.image as HTMLImageElement)
     t.flipY = false
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace
     t.wrapS = t.wrapT = THREE.RepeatWrapping

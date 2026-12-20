@@ -1,10 +1,10 @@
+import { textureCap } from '@/lib/viewer/texture-budget'
 import * as THREE from 'three'
 import { valveRandom, type RandomFloat } from '@/lib/data/rng'
 import type { KitRollPlan } from '@/lib/data/catalog'
 import { SHADER_DIR, evalExpr, fallbackTexture, uniformValue, type CompositeTable, type ExprContext } from '@/lib/materials/composite'
 import { packLayers } from '@/lib/materials/glove'
 
-const SIZE = 2048
 const COMBO = '7'
 type Params = Record<string, number | boolean | number[] | string>
 
@@ -140,7 +140,7 @@ export class GloveV2Finish {
       glslVersion: THREE.GLSL3, vertexShader: vertexShader(inputsLayout), fragmentShader: frag, uniforms, depthTest: false, depthWrite: false,
     })
     const rt = () => {
-      const t = new THREE.WebGLRenderTarget(SIZE, SIZE, { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping })
+      const t = new THREE.WebGLRenderTarget(textureCap(), textureCap(), { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping })
       return t
     }
     this.modes = [rt(), rt(), rt(), rt()]
@@ -153,7 +153,7 @@ export class GloveV2Finish {
     })
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.program)
     this.quad.frustumCulled = false
-    this.target = new THREE.WebGLRenderTarget(SIZE, SIZE, {
+    this.target = new THREE.WebGLRenderTarget(textureCap(), textureCap(), {
       count: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping,
     })
     for (const t of this.target.textures) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace }
