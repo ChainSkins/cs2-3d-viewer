@@ -67,6 +67,7 @@ export const OPTION_PARAMS: DocRow[] = [
   { name: 'stickers', values: 'id~slot~wear~x~y~rotation~scale,…', description: 'The weapon’s stickers, comma-separated; first load only.', fallback: 'none, or the link’s' },
   { name: 'viewmodel_sway', values: '1', description: 'First person’s weapon sways with the pointer.', fallback: 'off' },
   { name: 'viewmodel_left_hand', values: '1', description: 'First person holds the weapon in the left hand.', fallback: 'off' },
+  { name: 'viewmodel_fov', values: '54–68', description: 'First person’s viewmodel field of view, as CS2’s viewmodel_fov.', fallback: '68' },
   { name: 'side', values: 'front · back', description: 'Which side of the item faces the camera: front is the initial view, back a half turn around it (the item’s other side).', fallback: 'front' },
   { name: 'knife_pose', values: 'vertical · horizontal · tilted', description: 'How a knife stands: upright, lying flat or tilted. Other items ignore it; choosing a pose brings the view back to front unless side is given too.', fallback: 'tilted' },
   { name: 'auto_rotate', values: '1', description: 'The item turns on its own.', fallback: 'off' },
@@ -77,7 +78,7 @@ export const OPTION_PARAMS: DocRow[] = [
 
 export const COMMANDS: DocRow[] = [
   { name: "{ type: 'cs3d:load', target, options? }", description: 'Shows another item. target is one of { inspect }, { def, paint }, { skin }, { sticker }, { charm }, { character }, { pin }, { patch }, { pet }; options as for cs3d:set (an agent with patches: target { character } and options { agent_patches }; a pet: target { pet } and options { pet_color, pet_animation }).' },
-  { name: "{ type: 'cs3d:set', options }", description: 'Changes float, seed, view, map, the loadout_* options, sticker_wear, sticker_card, stattrak, charm_pattern, agent_patches, pet_color, pet_animation, viewmodel_sway, viewmodel_left_hand, side, knife_pose or auto_rotate without reloading the page (an agent’s gloves or weapon, and view, redraw the model behind the last frame).' },
+  { name: "{ type: 'cs3d:set', options }", description: 'Changes float, seed, view, map, the loadout_* options, sticker_wear, sticker_card, stattrak, charm_pattern, agent_patches, pet_color, pet_animation, viewmodel_sway, viewmodel_left_hand, viewmodel_fov, side, knife_pose or auto_rotate without reloading the page (an agent’s gloves or weapon, and view, redraw the model behind the last frame).' },
   { name: "{ type: 'cs3d:setMap', map }", description: 'Changes the map (an inspect map id, or studio).' },
   { name: "{ type: 'cs3d:inspect' }", description: 'Plays the weapon’s inspect animation (first person).' },
   { name: "{ type: 'cs3d:inspectGloves' }", description: 'Looks at the gloves: in first person with skin gloves, or on a gloves skin.' },
@@ -97,7 +98,7 @@ export const EVENTS: DocRow[] = [
   { name: "{ type: 'cs3d:screenshot', id, dataUrl }", description: 'Reply to cs3d:screenshot.' },
   { name: "{ type: 'cs3d:screenshots', id, front, back }", description: 'Reply to cs3d:screenshots: two PNG Blobs.' },
   { name: "{ type: 'cs3d:share', id, url }", description: 'Reply to cs3d:share: the item with its float, pattern, stickers, charm, first person and loadout.' },
-  { name: "{ type: 'cs3d:state', id, state }", description: 'Reply to cs3d:getState: { item, share_url, float, seed, view, map, loadout_*, sticker_wear, sticker_card, stattrak, charm_pattern, agent_patches, pet_color, pet_animation, viewmodel_sway, viewmodel_left_hand, side, knife_pose, auto_rotate }.' },
+  { name: "{ type: 'cs3d:state', id, state }", description: 'Reply to cs3d:getState: { item, share_url, float, seed, view, map, loadout_*, sticker_wear, sticker_card, stattrak, charm_pattern, agent_patches, pet_color, pet_animation, viewmodel_sway, viewmodel_left_hand, viewmodel_fov, side, knife_pose, auto_rotate }.' },
   { name: "{ type: 'cs3d:key', key: 'Escape' }", description: 'Escape was pressed inside the embed (an iframe with the focus keeps the keys): close it if you show it in a dialog. F (inspect, first person) and G (look at the gloves) work inside the embed itself.' },
 ]
 

@@ -25,6 +25,8 @@ export interface EmbedOptions {
   loadout_agent?: string
   viewmodel_sway?: boolean
   viewmodel_left_hand?: boolean
+  /** First person's viewmodel_fov (54–68). */
+  viewmodel_fov?: number
   knife_pose?: 'vertical' | 'horizontal' | 'tilted'
   side?: 'front' | 'back'
   auto_rotate?: boolean

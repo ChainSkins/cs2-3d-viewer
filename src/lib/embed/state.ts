@@ -36,6 +36,7 @@ export function buildEmbedState({ item, shareUrl, state, lighting, viewmodel, vi
     pet_animation: state.petClip ?? '',
     viewmodel_sway: viewmodel.sway,
     viewmodel_left_hand: viewmodel.leftHanded,
+    viewmodel_fov: viewmodel.fov,
     auto_rotate: view.spin,
     knife_pose: view.knifePose,
     side: view.back ? 'back' : 'front',

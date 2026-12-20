@@ -42,6 +42,7 @@ export function useEmbedOptions(state: ViewerStateApi, { setLighting, setViewmod
     }
     if (o.viewmodel_sway !== undefined) setViewmodel((v) => ({ ...v, sway: o.viewmodel_sway! }))
     if (o.viewmodel_left_hand !== undefined) setViewmodel((v) => ({ ...v, leftHanded: o.viewmodel_left_hand! }))
+    if (o.viewmodel_fov !== undefined) setViewmodel((v) => ({ ...v, fov: Math.max(54, Math.min(68, o.viewmodel_fov!)) }))
     if (o.auto_rotate !== undefined) setView((v) => ({ ...v, spin: o.auto_rotate! }))
     if (o.knife_pose !== undefined) setView((v) => ({ ...v, knifePose: o.knife_pose!, back: o.side === undefined ? false : v.back }))
     if (o.side !== undefined) setView((v) => ({ ...v, back: o.side === 'back' }))
