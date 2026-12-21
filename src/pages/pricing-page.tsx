@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HomeFooter } from '@/components/home/home-footer'
 import { HomeHeader } from '@/components/home/home-header'
@@ -7,35 +8,47 @@ import { DEVELOPERS_URL } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
 interface Plan {
+  id: string
   name: string
-  price: number
+  priceMinor: number
+  currency: string
+  requestLimit: number | null
+  domainLimit: number
+  watermark: boolean
+  prioritySupport: boolean
   blurb: string
-  features: string[]
-  highlight?: boolean
+  highlight: boolean
 }
 
-
-const PLANS: Plan[] = [
-  {
-    name: 'Free',
-    price: 0,
-    blurb: 'Try the embed on your site.',
-    features: ['2,000 requests / month', '1 domain', 'Watermark', 'Community support'],
-  },
-  {
-    name: 'Pro',
-    price: 29,
-    blurb: 'For a live site with steady traffic.',
-    features: ['50,000 requests / month', '3 domains', 'Watermark', 'Priority support'],
-    highlight: true,
-  },
-  {
-    name: 'White Label',
-    price: 149,
-    blurb: 'Unlimited, without our mark.',
-    features: ['Unlimited requests (fair use)', '10 domains', 'No watermark on verified domains', 'Priority support'],
-  },
+/** Shown until the dashboard's plans arrive, or if they don't: keep it in step with developers' plans table. */
+const FALLBACK_PLANS: Plan[] = [
+  { id: 'free', name: 'Free', priceMinor: 0, currency: 'EUR', requestLimit: 2000, domainLimit: 1, watermark: true, prioritySupport: false, blurb: 'Try the embed on your site.', highlight: false },
+  { id: 'pro', name: 'Pro', priceMinor: 2900, currency: 'EUR', requestLimit: 50000, domainLimit: 3, watermark: true, prioritySupport: true, blurb: 'For a live site with steady traffic.', highlight: true },
+  { id: 'white_label', name: 'White Label', priceMinor: 14900, currency: 'EUR', requestLimit: null, domainLimit: 10, watermark: false, prioritySupport: true, blurb: 'Unlimited, without our mark.', highlight: false },
 ]
+
+const featuresOf = (p: Plan): string[] => [
+  p.requestLimit === null ? 'Unlimited requests (fair use)' : `${p.requestLimit.toLocaleString('en-US')} requests / month`,
+  p.domainLimit === 1 ? '1 domain' : `${p.domainLimit} domains`,
+  p.watermark ? 'Watermark' : 'No watermark on verified domains',
+  p.prioritySupport ? 'Priority support' : 'Community support',
+]
+
+const priceOf = (p: Plan): string =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: p.currency, maximumFractionDigits: p.priceMinor % 100 ? 2 : 0 }).format(p.priceMinor / 100)
+
+function usePlans(): Plan[] {
+  const [plans, setPlans] = useState(FALLBACK_PLANS)
+  useEffect(() => {
+    let live = true
+    fetch(`${DEVELOPERS_URL}/api/3dviewer/plans`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ plans: Plan[] }>) : null))
+      .then((data) => { if (live && data?.plans.length) setPlans(data.plans) })
+      .catch(() => {})
+    return () => { live = false }
+  }, [])
+  return plans
+}
 
 const FAQ = [
   { q: 'What counts as a request?', a: 'One load of the embed with your key on an authorized site. The models, textures and maps the viewer then loads don’t count; a reload counts again.' },
@@ -45,6 +58,7 @@ const FAQ = [
 ]
 
 export function PricingPage() {
+  const plans = usePlans()
   return (
     <div className="home-page min-h-dvh">
       <HomeHeader />
@@ -58,9 +72,9 @@ export function PricingPage() {
         </div>
 
         <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
-          {PLANS.map((plan) => (
+          {plans.map((plan) => (
             <section
-              key={plan.name}
+              key={plan.id}
               className={cn('flex flex-col rounded-3xl border p-7', plan.highlight ? 'border-foreground/25 bg-ink/3' : 'border-border')}
             >
               <div className="flex items-center justify-between">
@@ -69,11 +83,11 @@ export function PricingPage() {
               </div>
               <p className="mt-1 text-[14px] text-muted-foreground">{plan.blurb}</p>
               <p className="mt-6 flex items-baseline gap-1.5">
-                <span className="text-[44px] font-medium leading-none tracking-tight">€{plan.price}</span>
+                <span className="text-[44px] font-medium leading-none tracking-tight">{priceOf(plan)}</span>
                 <span className="text-[14px] text-muted-foreground">/ month</span>
               </p>
               <ul className="mt-7 grid gap-3 text-[14px]">
-                {plan.features.map((f) => (
+                {featuresOf(plan).map((f) => (
                   <li key={f} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-muted-foreground" /> {f}</li>
                 ))}
               </ul>
@@ -83,7 +97,7 @@ export function PricingPage() {
                 className="mt-8 w-full text-[13px]"
                 render={<a href={DEVELOPERS_URL} />}
               >
-                {plan.price === 0 ? 'Get a free key' : 'Go to the dashboard'} <ArrowRight />
+                {plan.priceMinor === 0 ? 'Get a free key' : 'Go to the dashboard'} <ArrowRight />
               </Button>
             </section>
           ))}
