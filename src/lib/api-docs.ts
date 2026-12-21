@@ -72,7 +72,7 @@ export const OPTION_PARAMS: DocRow[] = [
   { name: 'knife_pose', values: 'vertical · horizontal · tilted', description: 'How a knife stands: upright, lying flat or tilted. Other items ignore it; choosing a pose brings the view back to front unless side is given too.', fallback: 'tilted' },
   { name: 'auto_rotate', values: '1', description: 'The item turns on its own.', fallback: 'off' },
   { name: 'bg', values: 'transparent', description: 'No backdrop: the page shows through.', fallback: 'the studio backdrop' },
-  { name: 'quality', values: 'lite · max', description: 'lite, for small or busy embeds: draws at 1× resolution without antialiasing and with textures capped at 1024 px (always the case on phones), and stops drawing while scrolled out of view. max, for renders: always the full resolution, never lowered while frames are slow.', fallback: 'full, lowered while frames are slow' },
+  { name: 'quality', values: 'low · lite · max', description: 'low, for grids of many embeds: as lite, with textures at 512 px. lite, for small or busy embeds: draws at 1× resolution without antialiasing, with textures at 1024 px, and stops drawing while scrolled out of view. max, for renders: always the full resolution, never lowered while frames are slow, with textures at 2048 px even on phones (iOS Safari may close the tab).', fallback: 'full, lowered while frames are slow; textures at 1024 px on phones, 2048 px elsewhere' },
   { name: 'ui', values: '0', description: 'No spinner or error message (the page shows its own). The watermark always stays.', fallback: 'shown' },
 ]
 

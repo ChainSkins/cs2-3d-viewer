@@ -25,6 +25,7 @@ function targetOf(params: URLSearchParams): EmbedTarget | null {
 export function parseEmbedParams(params: URLSearchParams): EmbedParams {
   const view = params.get('view')
   const pose = params.get('knife_pose'), side = params.get('side')
+  const quality = params.get('quality')
   return {
     target: targetOf(params),
     options: {
@@ -56,7 +57,8 @@ export function parseEmbedParams(params: URLSearchParams): EmbedParams {
     stickers: params.get('stickers'),
     ui: params.get('ui') !== '0',
     transparent: params.get('bg') === 'transparent',
-    lite: params.get('quality') === 'lite',
-    max: params.get('quality') === 'max',
+    lite: quality === 'lite' || quality === 'low',
+    max: quality === 'max',
+    textures: quality === 'low' ? 512 : quality === 'lite' ? 1024 : quality === 'max' ? 2048 : null,
   }
 }

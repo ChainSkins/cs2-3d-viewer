@@ -35,7 +35,7 @@ export function EmbedPage() {
   const [initialParams] = useSearchParams()
   const [initial] = useState(() => {
     const parsed = parseEmbedParams(initialParams)
-    if (parsed.lite) setTextureCap(1024)
+    if (parsed.textures) setTextureCap(parsed.textures)
     return parsed
   })
   const viewportRef = useRef<HTMLDivElement>(null)
