@@ -1,3 +1,4 @@
+import { textureCap } from '@/lib/viewer/texture-budget'
 import * as THREE from 'three'
 import { evalExpr, vec, type ExprContext, type Instr, type Value } from '@/lib/materials/composite-expr'
 
@@ -15,7 +16,6 @@ export interface CompositeTable {
 }
 
 export const SHADER_DIR = 'extracted/viewer/shaders/'
-const SIZE = 2048
 
 let tablePromise: Promise<CompositeTable> | null = null
 let channelsPromise: Promise<Record<string, number>> | null = null
@@ -104,7 +104,7 @@ class CompositePass {
     })
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.material)
     this.quad.frustumCulled = false
-    this.target = new THREE.WebGLRenderTarget(SIZE, SIZE, {
+    this.target = new THREE.WebGLRenderTarget(textureCap(), textureCap(), {
       type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter,
       wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, depthBuffer: false,
     })

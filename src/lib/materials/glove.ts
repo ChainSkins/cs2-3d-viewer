@@ -1,3 +1,4 @@
+import { textureCap } from '@/lib/viewer/texture-budget'
 import * as THREE from 'three'
 import { texXform } from '@/lib/materials/weapon'
 import type { GloveItem } from '@/lib/data/items'
@@ -26,7 +27,6 @@ void main() {
 /** The shader's uniforms and their GLSL types. */
 const DECLARED = [...frag.matchAll(/^uniform (?:highp )?(\w+) (\w+);$/gm)].map(([, type, name]) => ({ type, name }))
 const DEFAULTS = shaderDefaults as Record<string, number[] | string | null>
-const SIZE = 2048
 
 /** A texture placement as the composite's two affine rows: uv' = (dot(uv, r0.xy) + r0.w, dot(uv, r1.xy) + r1.w). */
 
@@ -94,7 +94,7 @@ export class GloveFinish {
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.composite)
     this.quad.frustumCulled = false
 
-    this.target = new THREE.WebGLRenderTarget(SIZE, SIZE, {
+    this.target = new THREE.WebGLRenderTarget(textureCap(), textureCap(), {
       count: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping,
     })
     const [albedo, normal, orm, cloth] = this.target.textures

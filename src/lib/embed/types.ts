@@ -100,4 +100,5 @@ export interface EmbedParams {
   transparent: boolean
   lite: boolean
   max: boolean
+  textures: number | null
 }

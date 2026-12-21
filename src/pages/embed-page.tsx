@@ -26,13 +26,18 @@ import { embedWatermark } from '@/lib/embed/server-config'
 import { headingFor } from '@/lib/heading'
 import type { ShareSource } from '@/lib/share-card'
 import { DEFAULT_LIGHTING, DEFAULT_VIEWMODEL, type Lighting, type Viewmodel } from '@/lib/viewer/viewer-options'
+import { setTextureCap } from '@/lib/viewer/texture-budget'
 import { clampFloat } from '@/lib/wear'
 
 const HOME = 'https://chainskins.net'
 
 export function EmbedPage() {
   const [initialParams] = useSearchParams()
-  const [initial] = useState(() => parseEmbedParams(initialParams))
+  const [initial] = useState(() => {
+    const parsed = parseEmbedParams(initialParams)
+    if (parsed.textures) setTextureCap(parsed.textures)
+    return parsed
+  })
   const viewportRef = useRef<HTMLDivElement>(null)
   const mainRef = useRef<HTMLElement>(null)
   const pendingOptions = useRef<EmbedOptions>(initial.options)
