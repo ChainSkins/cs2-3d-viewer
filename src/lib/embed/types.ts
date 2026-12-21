@@ -25,8 +25,14 @@ export interface EmbedOptions {
   loadout_agent?: string
   viewmodel_sway?: boolean
   viewmodel_left_hand?: boolean
+  /** First person's placement preset; applied before the viewmodel_fov / viewmodel_offset_* given with it. */
+  viewmodel_preset?: 'desktop' | 'couch' | 'classic'
   /** First person's viewmodel_fov (54–68). */
   viewmodel_fov?: number
+  /** viewmodel_offset_x / _y / _z: side (−2–2.5), depth (−2–2), height (−2–2). */
+  viewmodel_offset_x?: number
+  viewmodel_offset_y?: number
+  viewmodel_offset_z?: number
   knife_pose?: 'vertical' | 'horizontal' | 'tilted'
   side?: 'front' | 'back'
   auto_rotate?: boolean

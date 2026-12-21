@@ -26,6 +26,7 @@ export function parseEmbedParams(params: URLSearchParams): EmbedParams {
   const view = params.get('view')
   const pose = params.get('knife_pose'), side = params.get('side')
   const quality = params.get('quality')
+  const preset = params.get('viewmodel_preset')
   return {
     target: targetOf(params),
     options: {
@@ -39,7 +40,11 @@ export function parseEmbedParams(params: URLSearchParams): EmbedParams {
       loadout_agent: params.get('loadout_agent') ?? undefined,
       viewmodel_sway: flag(params, 'viewmodel_sway'),
       viewmodel_left_hand: flag(params, 'viewmodel_left_hand'),
+      viewmodel_preset: preset === 'desktop' || preset === 'couch' || preset === 'classic' ? preset : undefined,
       viewmodel_fov: num(params.get('viewmodel_fov')),
+      viewmodel_offset_x: num(params.get('viewmodel_offset_x')),
+      viewmodel_offset_y: num(params.get('viewmodel_offset_y')),
+      viewmodel_offset_z: num(params.get('viewmodel_offset_z')),
       knife_pose: pose === 'vertical' || pose === 'horizontal' || pose === 'tilted' ? pose : undefined,
       side: side === 'front' || side === 'back' ? side : undefined,
       auto_rotate: flag(params, 'auto_rotate'),

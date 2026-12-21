@@ -9,11 +9,23 @@ import type { Selection } from '@/lib/selection'
 import { agentPatchesFromParam, agentPatchesToParam } from '@/lib/url-state'
 import { clampKills, type ViewerStateApi, type ViewOptions } from '@/lib/viewer-state'
 import type { SkinViewer } from '@/lib/viewer/skin-viewer'
-import type { Lighting, Viewmodel } from '@/lib/viewer/viewer-options'
+import { VIEWMODEL_PRESETS, VIEWMODEL_RANGES, type Lighting, type Viewmodel, type ViewmodelPlacement } from '@/lib/viewer/viewer-options'
 import { embedWatermark } from '@/lib/embed/server-config'
 import { watermarkScreenshot } from '@/lib/watermark'
 
 // The embed's side of the postMessage protocol (lib/embed): options applied, the target resolved, events sent, commands heard.
+
+const clampTo = (range: readonly [number, number], v: number) => Math.max(range[0], Math.min(range[1], v))
+
+/** The preset first, then the single values over it. */
+function viewmodelPlacement(o: EmbedOptions): Partial<ViewmodelPlacement> | null {
+  const out: Partial<ViewmodelPlacement> = { ...VIEWMODEL_PRESETS.find((p) => p.value === o.viewmodel_preset)?.placement }
+  if (o.viewmodel_fov !== undefined) out.fov = clampTo(VIEWMODEL_RANGES.fov, o.viewmodel_fov)
+  if (o.viewmodel_offset_x !== undefined) out.offsetX = clampTo(VIEWMODEL_RANGES.offsetX, o.viewmodel_offset_x)
+  if (o.viewmodel_offset_y !== undefined) out.offsetY = clampTo(VIEWMODEL_RANGES.offsetY, o.viewmodel_offset_y)
+  if (o.viewmodel_offset_z !== undefined) out.offsetZ = clampTo(VIEWMODEL_RANGES.offsetZ, o.viewmodel_offset_z)
+  return Object.keys(out).length ? out : null
+}
 
 interface Setters {
   setLighting: Dispatch<SetStateAction<Lighting>>
@@ -42,7 +54,8 @@ export function useEmbedOptions(state: ViewerStateApi, { setLighting, setViewmod
     }
     if (o.viewmodel_sway !== undefined) setViewmodel((v) => ({ ...v, sway: o.viewmodel_sway! }))
     if (o.viewmodel_left_hand !== undefined) setViewmodel((v) => ({ ...v, leftHanded: o.viewmodel_left_hand! }))
-    if (o.viewmodel_fov !== undefined) setViewmodel((v) => ({ ...v, fov: Math.max(54, Math.min(68, o.viewmodel_fov!)) }))
+    const placement = viewmodelPlacement(o)
+    if (placement) setViewmodel((v) => ({ ...v, ...placement }))
     if (o.auto_rotate !== undefined) setView((v) => ({ ...v, spin: o.auto_rotate! }))
     if (o.knife_pose !== undefined) setView((v) => ({ ...v, knifePose: o.knife_pose!, back: o.side === undefined ? false : v.back }))
     if (o.side !== undefined) setView((v) => ({ ...v, back: o.side === 'back' }))

@@ -1,6 +1,6 @@
 import type { ViewerStateApi, ViewOptions } from '@/lib/viewer-state'
 import { agentPatchesToParam } from '@/lib/url-state'
-import type { Lighting, Viewmodel } from '@/lib/viewer/viewer-options'
+import { viewmodelPresetOf, type Lighting, type Viewmodel } from '@/lib/viewer/viewer-options'
 import type { EmbedItemInfo, EmbedState } from './types'
 
 interface Snapshot {
@@ -36,7 +36,11 @@ export function buildEmbedState({ item, shareUrl, state, lighting, viewmodel, vi
     pet_animation: state.petClip ?? '',
     viewmodel_sway: viewmodel.sway,
     viewmodel_left_hand: viewmodel.leftHanded,
+    viewmodel_preset: viewmodelPresetOf(viewmodel),
     viewmodel_fov: viewmodel.fov,
+    viewmodel_offset_x: viewmodel.offsetX,
+    viewmodel_offset_y: viewmodel.offsetY,
+    viewmodel_offset_z: viewmodel.offsetZ,
     auto_rotate: view.spin,
     knife_pose: view.knifePose,
     side: view.back ? 'back' : 'front',

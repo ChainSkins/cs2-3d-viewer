@@ -110,3 +110,18 @@ export interface Viewmodel {
 export const DEFAULT_VIEWMODEL: Viewmodel = {
   fov: 68, offsetX: 2.5, offsetY: 0, offsetZ: -1.5, leftHanded: false, sway: false, gloveFloat: 0.15, gloveSeed: null,
 }
+
+export type ViewmodelPlacement = Pick<Viewmodel, 'fov' | 'offsetX' | 'offsetY' | 'offsetZ'>
+export type ViewmodelPresetName = 'desktop' | 'couch' | 'classic'
+
+export const VIEWMODEL_PRESETS: { value: ViewmodelPresetName; label: string; placement: ViewmodelPlacement }[] = [
+  { value: 'desktop', label: 'Desktop', placement: { fov: 60, offsetX: 1, offsetY: 1, offsetZ: -1 } },
+  { value: 'couch', label: 'Couch', placement: { fov: 54, offsetX: 0, offsetY: 0, offsetZ: -1.5 } },
+  { value: 'classic', label: 'Classic', placement: { fov: 68, offsetX: 2.5, offsetY: 0, offsetZ: -1.5 } },
+]
+
+/** The slider ranges, as the game clamps viewmodel_fov / viewmodel_offset_*. */
+export const VIEWMODEL_RANGES = { fov: [54, 68], offsetX: [-2, 2.5], offsetY: [-2, 2], offsetZ: [-2, 2] } as const
+
+export const viewmodelPresetOf = (v: ViewmodelPlacement): ViewmodelPresetName | undefined =>
+  VIEWMODEL_PRESETS.find(({ placement: p }) => p.fov === v.fov && p.offsetX === v.offsetX && p.offsetY === v.offsetY && p.offsetZ === v.offsetZ)?.value
