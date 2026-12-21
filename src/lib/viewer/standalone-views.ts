@@ -1,3 +1,4 @@
+import { drawable } from '@/lib/viewer/texture-budget'
 import type { SkinViewer } from '@/lib/viewer/skin-viewer'
 import * as THREE from 'three'
 import { loadAttachments } from '@/lib/data/attachments'
@@ -113,12 +114,12 @@ export async function showPatch(v: SkinViewer, id: string): Promise<void> {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const ctx = canvas.getContext('2d')!
-  ctx.drawImage(card.image as CanvasImageSource, 0, 0, size, size)
+  ctx.drawImage(drawable(card.image), 0, 0, size, size)
   const side = size * 0.5 * entry.scale
   ctx.translate(size / 2 + entry.offset[0] * size, size / 2 - entry.offset[1] * size)
   ctx.rotate(THREE.MathUtils.degToRad(entry.rotation))
   ctx.scale(1, entry.squash)
-  ctx.drawImage(patch.image as CanvasImageSource, -side / 2, -side / 2, side, side)
+  ctx.drawImage(drawable(patch.image), -side / 2, -side / 2, side, side)
   const map = new THREE.CanvasTexture(canvas)
   map.flipY = false
   map.colorSpace = THREE.SRGBColorSpace

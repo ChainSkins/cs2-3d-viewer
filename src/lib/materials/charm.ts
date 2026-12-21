@@ -1,3 +1,4 @@
+import { drawable } from '@/lib/viewer/texture-budget'
 import * as THREE from 'three'
 import { CHARM_PATTERN_MAX, type CharmMaterial } from '@/lib/data/attachments'
 import type { TextureSource } from '@/lib/viewer/textures'
@@ -33,7 +34,7 @@ const SLAB_CONDENSE = 0.82
  * draws with the page's.
  */
 async function slabLabelTexture(base: THREE.Texture, label: SlabLabel): Promise<THREE.CanvasTexture> {
-  const image = base.image as HTMLImageElement
+  const image = drawable(base.image) as HTMLCanvasElement | HTMLImageElement
   const canvas = document.createElement('canvas')
   canvas.width = image.width
   canvas.height = image.height

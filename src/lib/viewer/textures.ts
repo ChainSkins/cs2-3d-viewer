@@ -26,10 +26,17 @@ export class TextureSource {
   async load(path: string, srgb: boolean): Promise<THREE.Texture> {
     const url = this.url(path)
     /** The .webp, else the .png (not converted yet). */
-    const t = await this.loader.loadAsync(this.url(imagePath(path)))
+    const loaded = await this.loader.loadAsync(this.url(imagePath(path)))
       .catch(() => this.loader.loadAsync(url))
       .catch(() => { throw new Error('Missing ' + url) })
-    t.image = await fitToCap(t.image as HTMLImageElement)
+    const px = fitToCap(loaded.image as HTMLImageElement)
+    const t = px ? new THREE.DataTexture(px.data, px.width, px.height) : loaded
+    if (px) {
+      t.magFilter = THREE.LinearFilter
+      t.minFilter = THREE.LinearMipmapLinearFilter
+      t.generateMipmaps = true
+      t.needsUpdate = true
+    }
     t.flipY = false
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace
     t.wrapS = t.wrapT = THREE.RepeatWrapping
