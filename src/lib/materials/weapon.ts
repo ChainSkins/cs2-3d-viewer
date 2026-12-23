@@ -197,6 +197,13 @@ export class WeaponFinish {
     const finish = STYLE_GLSL[style]
     const debugExpr = DEBUG_EXPR[debug] ?? (style === 'airbrush' ? AIRBRUSH_DEBUG_EXPR[debug] : undefined) ?? '0.0'
 
+    // Only 16 textures fit in a shader and a map's lights take up to 5 (4 barn edges, the sun's shadow): what the finish
+    // doesn't use isn't sampled. The composite has the wear and the grunge baked in.
+    const layered = style !== 'composite' && style !== 'bare'
+    const glitters = this.u.uGlitter.value > 0
+    // three's default key is onBeforeCompile's source, the same for every finish.
+    this.material.customProgramCacheKey = () => ['weapon', style, srcRough, flip, debug, glitters].join()
+
     this.material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.u, RAIN)
       shader.vertexShader = shader.vertexShader
@@ -256,8 +263,8 @@ export class WeaponFinish {
           // Its metalness: Source "rough" texture G, or the glTF ORM's B.
           float baseMetal = texture2D(roughnessMap, vRoughnessMapUv).${srcRough ? 'g' : 'b'};
           float baseRough = texture2D(roughnessMap, vRoughnessMapUv).${srcRough ? 'r' : 'g'};
-          float wearTex = xfTex(uWear, vPaintUv, uWearX0, uWearX1).r;
-          vec4 grunge = xfTex(uGrunge, vPaintUv, uGrungeX0, uGrungeX1);
+          float wearTex = ${layered ? 'xfTex(uWear, vPaintUv, uWearX0, uWearX1).r' : '0.0'};
+          vec4 grunge = ${layered ? 'xfTex(uGrunge, vPaintUv, uGrungeX0, uGrungeX1)' : 'vec4(1.0)'};
           vec2 cuv = ${flip ? 'vec2(vMapUv.x, 1.0 - vMapUv.y)' : 'vMapUv'}; // composite inputs' UVs
           // The weapon's composite input g_tAmbientOcclusion: R = occlusion, A = extra wear per area.
           vec4 aoIn = texture2D(uAo, cuv);
@@ -315,7 +322,7 @@ export class WeaponFinish {
           }
           // csgo_weapon's glitter (S_GLITTER): glitter normals (point-sampled, tiled by g_fGlitterScale) tilt the normal;
           // sin(reflect(V, N') · k) makes rainbow sparkles, added to the color; the albedo brightens, the roughness drops.
-          float gAmt = gPearlMask * min(1.0, uGlitter);
+          ${glitters ? `float gAmt = gPearlMask * min(1.0, uGlitter);
           if (gAmt > 0.0) {
             vec3 V = normalize(vViewPosition);
             vec2 guv = vMapUv * 1.75 * uGlitterScale;
@@ -338,7 +345,7 @@ export class WeaponFinish {
             diffuseColor.rgb *= mix(1.0 + k * 2.5, 1.0, smoothstep(0.0, 0.8, dot(diffuseColor.rgb, Lw)));
             roughnessFactor *= 1.0 - k * 0.25;
             metalnessFactor = max(metalnessFactor, k * 0.5 * gAmt);
-          }
+          }` : ''}
           ${RAIN_SURFACE_GLSL}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           // (the game scales the sparkles by the diffuse lighting there; roughly the scene's here)
